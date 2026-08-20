@@ -3,1074 +3,514 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nova Post B2B — Стратегія та Схеми Онбордингу Кабінету (v0.5, v0.75, v1.0, v1.1)</title>
-    <meta name="description" content="Комплексна CPO-стратегія, схеми та інтерактивний симулятор онбордингу в бізнес-кабінеті Nova Post">
-    
-    <!-- Google Fonts -->
+    <title>Nova Post B2B — Схеми онбордингу кабінету</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    
-    <!-- Mermaid.js for Diagrams -->
-    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
-    
-    <!-- Stylesheet -->
-    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #F4F5F7;
+            color: #1A1A1A;
+            padding: 40px 24px 80px;
+        }
+
+        .page-header {
+            max-width: 880px;
+            margin: 0 auto 48px;
+        }
+
+        .page-header h1 {
+            font-size: 1.7rem;
+            font-weight: 800;
+            color: #111;
+            margin-bottom: 6px;
+        }
+
+        .page-header p {
+            font-size: 0.95rem;
+            color: #555;
+        }
+
+        .np-red { color: #EE1D23; }
+
+        /* Version Block */
+        .version-block {
+            max-width: 880px;
+            margin: 0 auto 40px;
+            background: #fff;
+            border-radius: 16px;
+            border: 1px solid #E0E0E0;
+            overflow: hidden;
+        }
+
+        .v-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 24px 28px;
+            border-bottom: 1px solid #EEEEEE;
+        }
+
+        .v-num {
+            width: 52px;
+            height: 52px;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: #fff;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+        .bg-amber  { background: #D97706; }
+        .bg-blue   { background: #2563EB; }
+        .bg-purple { background: #7C3AED; }
+        .bg-red    { background: #EE1D23; }
+
+        .v-header-text h2 {
+            font-size: 1.1rem;
+            font-weight: 800;
+            margin-bottom: 2px;
+        }
+
+        .v-header-text p {
+            font-size: 0.82rem;
+            color: #777;
+        }
+
+        .v-body {
+            padding: 28px;
+        }
+
+        /* Steps */
+        .steps {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            position: relative;
+        }
+
+        .step-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 16px 0;
+            border-bottom: 1px solid #F0F0F0;
+        }
+        .step-row:last-child { border-bottom: none; }
+
+        .step-circle {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #EE1D23;
+            color: #fff;
+            font-weight: 800;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .step-circle.muted { background: #9CA3AF; }
+        .step-circle.green { background: #059669; }
+        .step-circle.amber { background: #D97706; }
+        .step-circle.blue  { background: #2563EB; }
+        .step-circle.purple{ background: #7C3AED; }
+
+        .step-content h4 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #111;
+            margin-bottom: 4px;
+        }
+
+        .step-content p {
+            font-size: 0.85rem;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        .step-content .sub-tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-top: 6px;
+        }
+
+        .tag-red    { background: #FEE2E2; color: #B91C1C; }
+        .tag-green  { background: #D1FAE5; color: #065F46; }
+        .tag-blue   { background: #DBEAFE; color: #1E40AF; }
+        .tag-amber  { background: #FEF3C7; color: #92400E; }
+        .tag-purple { background: #EDE9FE; color: #5B21B6; }
+
+        /* Skip note */
+        .skip-note {
+            margin-top: 24px;
+            padding: 14px 18px;
+            background: #FFF7ED;
+            border: 1px dashed #FDBA74;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            color: #7C2D12;
+            line-height: 1.5;
+        }
+        .skip-note strong { color: #B45309; }
+
+        /* Session grid for v1.1 */
+        .sessions-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 20px;
+        }
+        @media (max-width: 680px) {
+            .sessions-grid { grid-template-columns: 1fr; }
+        }
+
+        .session-box {
+            border-radius: 10px;
+            padding: 16px;
+            border: 1px solid;
+        }
+
+        .session-box h5 {
+            font-size: 0.85rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .session-box ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .session-box ul li {
+            font-size: 0.8rem;
+            color: #444;
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+        }
+
+        .sess-1 { background: #EFF6FF; border-color: #BFDBFE; }
+        .sess-1 h5 { color: #1D4ED8; }
+
+        .sess-3 { background: #ECFDF5; border-color: #A7F3D0; }
+        .sess-3 h5 { color: #065F46; }
+
+        .sess-5 { background: #FEF3C7; border-color: #FDE68A; }
+        .sess-5 h5 { color: #92400E; }
+    </style>
 </head>
 <body>
 
-    <!-- TOP NAVIGATION -->
-    <nav class="cpo-nav">
-        <div class="container nav-inner">
-            <a href="#" class="brand-wrapper">
-                <div class="brand-logo-icon">
-                    <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-                </div>
-                <div class="brand-text">
-                    <h1>Nova Post <span class="brand-badge">CPO Architecture</span></h1>
-                    <p>B2B Digital Onboarding Evolution Suite</p>
-                </div>
-            </a>
+    <div class="page-header">
+        <h1>Nova Post B2B — <span class="np-red">Схеми онбордингу кабінету</span></h1>
+        <p>Чотири версії флоу: від MVP з DocuSign до сесійного розподіленого онбордингу</p>
+    </div>
 
-            <ul class="nav-links">
-                <li><a href="#overview" class="nav-link active">Огляд</a></li>
-                <li><a href="#versions" class="nav-link">Схеми (v0.5 – v1.1)</a></li>
-                <li><a href="#lifecycle" class="nav-link">Сесійне навчання</a></li>
-                <li><a href="#matrix" class="nav-link">Порівняльна матриця</a></li>
-                <li><a href="#metrics" class="nav-link">Метрики & Telemetry</a></li>
-                <li><a href="#simulator" class="nav-link">Симулятор</a></li>
-            </ul>
 
-            <div class="nav-actions">
-                <a href="#simulator" class="btn-primary-header">
-                    ⚡ Live Симулятор
-                </a>
-                <a href="https://github.com/Alex2909q/b2b-cabinet-onboarding" target="_blank" class="btn-github">
-                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                    GitHub Repo
-                </a>
+    <!-- =================== VERSION 0.5 =================== -->
+    <div class="version-block">
+        <div class="v-header">
+            <div class="v-num bg-amber">v0.5</div>
+            <div class="v-header-text">
+                <h2>Версія 0.5 — Реєстрація + DocuSign + Ручний Сейлз CRM (SLA до 2 год)</h2>
+                <p>Гібридний MVP: цифрова реєстрація, підпис через DocuSign, ручне заведення в CRM менеджером</p>
             </div>
         </div>
-    </nav>
 
-    <!-- HERO SECTION -->
-    <section class="hero-section" id="overview">
-        <div class="hero-glow-bg"></div>
-        <div class="container">
-            <div class="hero-grid">
-                <div>
-                    <div class="hero-tag">
-                        <span>🎯</span> Продуктова стратегія онбордингу B2B
-                    </div>
-                    <h1 class="hero-title">
-                        Трансформація онбордингу: <br>
-                        <span class="gradient-text">Від 2 годин очікування до миттєвої активації за 2 хвилини</span>
-                    </h1>
-                    <p class="hero-subtitle">
-                        Еволюційна лінійка онбордингу в кабінеті Nova Post (v0.5, v0.75, v1.0, v1.1). Покроковий перехід від гібридного DocuSign до автоматизованої нативної форми, мультимедійного навчання та розподіленого життєвого циклу сесій.
-                    </p>
+        <div class="v-body">
+            <div class="steps">
 
-                    <div class="hero-stats-row">
-                        <div class="hero-stat-card">
-                            <div class="stat-value">
-                                2 хв <span class="trend-badge trend-green">-98% TTV</span>
-                            </div>
-                            <div class="stat-label">Час до отримання B2B статусу</div>
-                        </div>
-                        <div class="hero-stat-card">
-                            <div class="stat-value">
-                                78.4% <span class="trend-badge trend-green">+42%</span>
-                            </div>
-                            <div class="stat-label">Конверсія Реєстрація → Договір</div>
-                        </div>
-                        <div class="hero-stat-card">
-                            <div class="stat-value">
-                                1.4 дні <span class="trend-badge trend-green">-65%</span>
-                            </div>
-                            <div class="stat-label">Time to First Parcel (TTFP)</div>
-                        </div>
+                <div class="step-row">
+                    <div class="step-circle">1</div>
+                    <div class="step-content">
+                        <h4>Реєстрація: Email або номер телефону</h4>
+                        <p>Користувач вводить email або номер телефону. Система відправляє OTP-код.</p>
                     </div>
                 </div>
 
-                <!-- CPO Vision Manifest Card -->
-                <div class="cpo-manifest-card">
-                    <div class="manifest-header">
-                        <div class="cpo-avatar-wrap">
-                            <div class="cpo-avatar">CPO</div>
-                            <div>
-                                <div class="cpo-name">Chief Product Officer</div>
-                                <div class="cpo-role">Nova Post Digital Experience</div>
-                            </div>
-                        </div>
-                        <span class="meta-pill pill-status">Active Strategy</span>
+                <div class="step-row">
+                    <div class="step-circle">2</div>
+                    <div class="step-content">
+                        <h4>Верифікація OTP</h4>
+                        <p>Підтвердження коду для email та/або номеру телефону.</p>
                     </div>
-                    <div class="manifest-quote">
-                        «Ми прибираємо будь-яке тертя: клієнт не повинен чекати ні хвилини на ручну роботу сейлза. Онбординг має бути миттєвим, контекстним і подаватись порціями саме тоді, коли користувач готовий створити посилку чи викликати кур'єра.»
-                    </div>
-                    <ul class="manifest-principles">
-                        <li>
-                            <span style="color:var(--accent-green);">✓</span>
-                            <span><strong>Zero-Wait SLA:</strong> Заміна ручного внесення в CRM на миттєві webhooks & Open Data API.</span>
-                        </li>
-                        <li>
-                            <span style="color:var(--accent-blue);">✓</span>
-                            <span><strong>In-Context Video:</strong> Відео-інструкції вбудовані прямо в інтерфейс кабінету без переходу на YouTube.</span>
-                        </li>
-                        <li>
-                            <span style="color:var(--np-red);">✓</span>
-                            <span><strong>Progressive Cadence:</strong> Розподіл складних фічей на 1-шу, 3-тю та 5-ту сесії для уникнення когнітивного перевантаження.</span>
-                        </li>
-                    </ul>
                 </div>
+
+                <div class="step-row">
+                    <div class="step-circle muted">3</div>
+                    <div class="step-content">
+                        <h4>Створення пароля (необов'язково)</h4>
+                        <p>Користувач може створити пароль або пропустити цей крок.</p>
+                    </div>
+                </div>
+
+                <div class="step-row">
+                    <div class="step-circle">4</div>
+                    <div class="step-content">
+                        <h4>Кнопка «Підписати договір»</h4>
+                        <p>На фінальному екрані реєстрації відображається кнопка для підписання договору. Клієнт може натиснути або пропустити.</p>
+                    </div>
+                </div>
+
+                <div class="step-row">
+                    <div class="step-circle amber">5</div>
+                    <div class="step-content">
+                        <h4>Форма DocuSign — внесення даних компанії</h4>
+                        <p>Відкривається форма DocuSign: клієнт вносить email, назву компанії, реквізити юридичної особи та іншу необхідну для договору інформацію.</p>
+                        <span class="sub-tag tag-amber">DocuSign PowerForm / Embedded</span>
+                    </div>
+                </div>
+
+                <div class="step-row">
+                    <div class="step-circle amber">6</div>
+                    <div class="step-content">
+                        <h4>Підписання договору цифровим підписом</h4>
+                        <p>Клієнт накладає цифровий підпис онлайн через DocuSign. Підпис відповідає вимогам eIDAS (ЄС).</p>
+                    </div>
+                </div>
+
+                <div class="step-row">
+                    <div class="step-circle red" style="background:#B91C1C;">7</div>
+                    <div class="step-content">
+                        <h4>Сейлз отримує сповіщення + вручну вносить в CRM</h4>
+                        <p>Менеджер отримує інформацію по підписаному договору, руками вносить всі дані про клієнта в CRM та створює профіль бізнес-клієнта.</p>
+                        <span class="sub-tag tag-red">SLA: до 2 робочих годин</span>
+                    </div>
+                </div>
+
+                <div class="step-row">
+                    <div class="step-circle green">8</div>
+                    <div class="step-content">
+                        <h4>Welcome Email клієнту</h4>
+                        <p>Сейлз відправляє лист про успішну реєстрацію та активацію бізнес-акаунту.</p>
+                    </div>
+                </div>
+
+                <div class="step-row">
+                    <div class="step-circle green">9</div>
+                    <div class="step-content">
+                        <h4>Тур по кабінету при першому вході</h4>
+                        <p>При першому вході в кабінет запускається інтерактивний тур із підсвічуванням основних розділів та функціоналу.</p>
+                    </div>
+                </div>
+
             </div>
-        </div>
-    </section>
 
-    <!-- VERSION SELECTOR TAB BAR -->
-    <div class="version-tabs-nav">
-        <div class="container v-tabs-wrapper">
-            <ul class="v-tabs-list">
-                <li><button class="v-tab-btn active" data-target="all">Всі версії (Порівняння)</button></li>
-                <li><button class="v-tab-btn" data-target="v05"><span class="v-tab-tag">MVP</span> v0.5 DocuSign + CRM SLA 2h</button></li>
-                <li><button class="v-tab-btn" data-target="v075"><span class="v-tab-tag">Auto</span> v0.75 Нативна форма + Instant CRM</button></li>
-                <li><button class="v-tab-btn" data-target="v10"><span class="v-tab-tag">Media</span> v1.0 Відео-плеєр в Турі</button></li>
-                <li><button class="v-tab-btn" data-target="v11"><span class="v-tab-tag">Lifecycle</span> v1.1 Сесійний Онбординг (1, 3, 5)</button></li>
-            </ul>
-
-            <a href="#simulator" class="simulator-quick-link">
-                <span>🎮 Відкрити інтерактивний симулятор</span>
-                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
+            <div class="skip-note">
+                <strong>Якщо пропустив підписання під час реєстрації:</strong> у хедері кабінету постійно відображається кнопка «Підписати договір». При кліку запускається той самий флоу DocuSign із заповненням форми та цифровим підписом. Після підпису сейлз так само вручну вносить дані в CRM протягом 2 годин.
+            </div>
         </div>
     </div>
 
-    <!-- MAIN CONTENT: SCHEMES & ARCHITECTURE -->
-    <main class="container" style="padding-top: 50px;" id="versions">
 
-        <!-- =========================================================================
-             VERSION 0.5 (MVP)
-             ========================================================================= -->
-        <section class="version-card-main" id="v05">
-            <div class="v-card-top">
-                <div class="v-card-title-group">
-                    <div class="v-badge-number v-badge-05">
-                        <span class="v-num">0.5</span>
-                        <span class="v-sub">MVP</span>
-                    </div>
-                    <div class="v-title-text">
-                        <h3>Версія 0.5 — Реєстрація + DocuSign Form + Ручний Сейлз CRM (SLA 2 год)</h3>
-                        <p>Гібридний підхід: цифрова реєстрація за OTP, підпис через DocuSign PowerForm та ручне створення в CRM сейлзом.</p>
-                    </div>
-                </div>
-                <div class="v-meta-pills">
-                    <span class="meta-pill pill-sla">⏱️ SLA створення: до 2 год</span>
-                    <span class="meta-pill pill-tech">🔗 DocuSign Embedded / Webhook</span>
-                    <span class="meta-pill pill-status">🚀 Перший реліз MVP</span>
-                </div>
-            </div>
-
-            <!-- Step Pipeline -->
-            <div class="journey-pipeline">
-                <div class="pipeline-step-box">
-                    <span class="step-num-badge">1</span>
-                    <div class="step-box-title">Реєстрація & OTP</div>
-                    <div class="step-box-desc">Введення email або номеру телефону, отримання та верифікація OTP-коду, опціональне створення пароля.</div>
-                    <div class="step-box-footer">
-                        <span>Канал: <strong>Email / SMS</strong></span>
-                        <span>Час: <strong>~45 сек</strong></span>
-                    </div>
-                </div>
-
-                <div class="pipeline-step-box highlight-step">
-                    <span class="step-num-badge">2</span>
-                    <div class="step-box-title">DocuSign Форма & Підпис</div>
-                    <div class="step-box-desc">Клік на «Підписати договір». Відкривається зовнішня форма DocuSign для внесення реквізитів юрособи та цифрового підпису.</div>
-                    <div class="step-box-footer">
-                        <span>Провайдер: <strong>DocuSign eIDAS</strong></span>
-                        <span>Час: <strong>~3-5 хв</strong></span>
-                    </div>
-                </div>
-
-                <div class="pipeline-step-box">
-                    <span class="step-num-badge">3</span>
-                    <div class="step-box-title">Ручне внесення в CRM</div>
-                    <div class="step-box-desc">Сейлз-менеджер отримує підписаний договір, вручну створює бізнес-клієнта в CRM протягом 2 робочих годин і надсилає welcome email.</div>
-                    <div class="step-box-footer">
-                        <span>Оператор: <strong>Sales Rep</strong></span>
-                        <span>SLA: <strong>≤ 2 робочі год</strong></span>
-                    </div>
-                </div>
-
-                <div class="pipeline-step-box">
-                    <span class="step-num-badge">4</span>
-                    <div class="step-box-title">Вхід в кабінет & Тур</div>
-                    <div class="step-box-desc">При першому вході запускається базовий Product Tour із підсвічуванням ключових розділів (посилки, трекінг, баланс).</div>
-                    <div class="step-box-footer">
-                        <span>Тип: <strong>Spotlight Tour</strong></span>
-                        <span>Кроків: <strong>4 кроки</strong></span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Mermaid Sequence & Architecture Flow -->
-            <div class="diagram-container">
-                <div class="diagram-header">
-                    <div class="diagram-title">
-                        <svg width="18" height="18" fill="var(--np-red)" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
-                        Архітектурна блок-схема процесу: Версія 0.5
-                    </div>
-                    <div class="diagram-actions">
-                        <span class="meta-pill pill-sla">v0.5 Sequence Map</span>
-                    </div>
-                </div>
-
-                <div class="mermaid">
-flowchart TD
-    A([Початок: Користувач на сайті / Кабінет]) --> B[Введення Email / Номеру телефону]
-    B --> C[Верифікація коду OTP]
-    C --> D{Створити пароль?}
-    D -- Так --> E[Введення пароля]
-    D -- Пропустити --> F{Дія на фінальному екрані}
-    E --> F
-    
-    F -- Клік 'Підписати договір' --> G[Відкриття форми DocuSign]
-    F -- Пропустити крок --> H[Вхід в кабінет як Фізособа]
-    
-    G --> I[Заповнення реквізитів компанії в DocuSign: Email, Назва, Юр. особа]
-    I --> J[Накладання цифрового підпису в DocuSign]
-    J --> K[DocuSign Webhook: Сповіщення у відділ продажів]
-    K --> L[Сейлз-менеджер вручну переносить дані в CRM]
-    L --> M[Створення Бізнес-клієнта в CRM: SLA до 2 робочих годин]
-    M --> N[Відправка Welcome Email клієнту про успішну активацію]
-    
-    H --> O[Запуск Туру по кабінету з підсвічуванням меню]
-    N --> O
-    
-    H -.-> P[Кнопка в Хедері: 'Підписати договір']
-    P -.-> G
-
-    classDef red fill:#EE1D23,stroke:#C81016,stroke-width:2px,color:#fff;
-    classDef dark fill:#1E2024,stroke:#3B82F6,stroke-width:1px,color:#fff;
-    classDef warn fill:#B45309,stroke:#F59E0B,stroke-width:1px,color:#fff;
-    class G,J,L,M red;
-    class A,B,C,E,I,N,O dark;
-    class H,P warn;
-                </div>
-            </div>
-
-            <!-- Deep Dive Breakdown -->
-            <div class="v-details-grid">
-                <div class="details-subcard">
-                    <div class="subcard-header">
-                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.8 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
-                        <span>CPO-Аналіз: Переваги та Вузькі місця v0.5</span>
-                    </div>
-                    <ul class="details-list">
-                        <li>
-                            <span class="bullet-icon">⚡</span>
-                            <span><strong>Швидкий Time-to-Market (MVP):</strong> Запуск за 2 тижні без складних бекенд-інтеграцій з реєстрами.</span>
-                        </li>
-                        <li>
-                            <span class="bullet-icon">⚠️</span>
-                            <span><strong>Вузьке горло сейлзів:</strong> Ручне перенесення даних займає до 2 годин, що спричиняє відтік клієнтів (Drop-off ~22%).</span>
-                        </li>
-                        <li>
-                            <span class="bullet-icon">⚠️</span>
-                            <span><strong>UX Friction DocuSign:</strong> Користувач змушений повторно вводити email та реквізити всередині фрейму DocuSign.</span>
-                        </li>
-                    </ul>
-                </div>
-
-                <div class="details-subcard">
-                    <div class="subcard-header">
-                        <svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/></svg>
-                        <span>Відновлення (Skip & Re-engagement) в Хедері</span>
-                    </div>
-                    <ul class="details-list">
-                        <li>
-                            <span class="bullet-icon">📌</span>
-                            <span><strong>Хедер-тригер:</strong> Якщо клієнт пропустив підпис при реєстрації, у хедері кабінету постійно відображається пульсуюча червона кнопка «Підписати договір».</span>
-                        </li>
-                        <li>
-                            <span class="bullet-icon">🎯</span>
-                            <span><strong>Безшовний виклик:</strong> Клік по кнопці викликає те саме модальне вікно DocuSign без потреби повторного логіну.</span>
-                        </li>
-                        <li>
-                            <span class="bullet-icon">✉️</span>
-                            <span><strong>Автосповіщення:</strong> Після ручного внесення сейлзом статус у кабінеті автоматично оновлюється на «Business Client».</span>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-
-        <!-- =========================================================================
-             VERSION 0.75
-             ========================================================================= -->
-        <section class="version-card-main" id="v075">
-            <div class="v-card-top">
-                <div class="v-card-title-group">
-                    <div class="v-badge-number v-badge-075">
-                        <span class="v-num">0.75</span>
-                        <span class="v-sub">Auto</span>
-                    </div>
-                    <div class="v-title-text">
-                        <h3>Версія 0.75 — Нативна форма в кабінеті + Моментальне створення в CRM</h3>
-                        <p>Повна автоматизація: заповнення даних безпосередньо у формі кабінету, API-синхронізація з CRM за 2 секунди та миттєвий доступ до бізнес-тарифів.</p>
-                    </div>
-                </div>
-                <div class="v-meta-pills">
-                    <span class="meta-pill pill-status">⚡ Instant CRM (&lt; 2 сек)</span>
-                    <span class="meta-pill pill-tech">⚙️ Open Data Registry Auto-fill</span>
-                    <span class="meta-pill pill-sla">0 хвилин очікування</span>
-                </div>
-            </div>
-
-            <!-- Step Pipeline -->
-            <div class="journey-pipeline">
-                <div class="pipeline-step-box">
-                    <span class="step-num-badge">1</span>
-                    <div class="step-box-title">Реєстрація & OTP</div>
-                    <div class="step-box-desc">Ідентичний процес реєстрації: Phone/Email + верифікація через OTP + опція створення або пропуску пароля.</div>
-                    <div class="step-box-footer">
-                        <span>Канал: <strong>Email / SMS</strong></span>
-                        <span>Час: <strong>~45 сек</strong></span>
-                    </div>
-                </div>
-
-                <div class="pipeline-step-box highlight-step">
-                    <span class="step-num-badge">2</span>
-                    <div class="step-box-title">Нативна форма в Кабінеті</div>
-                    <div class="step-box-desc">Внесення даних юридичної особи безпосередньо в кабінеті. Автозаповнення за кодом компанії (IČO/ЄДРПОУ/VAT ID).</div>
-                    <div class="step-box-footer">
-                        <span>UI: <strong>Native Modal</strong></span>
-                        <span>Час: <strong>~1 хв</strong></span>
-                    </div>
-                </div>
-
-                <div class="pipeline-step-box highlight-step">
-                    <span class="step-num-badge">3</span>
-                    <div class="step-box-title">Моментальне створення в CRM</div>
-                    <div class="step-box-desc">Інформація автоматично летить у CRM через API. Миттєво створюється профіль бізнес-клієнта, генерується договір та відправляється email.</div>
-                    <div class="step-box-footer">
-                        <span>API Sync: <strong>1.2 секунди</strong></span>
-                        <span>Статус: <strong>Business Active</strong></span>
-                    </div>
-                </div>
-
-                <div class="pipeline-step-box">
-                    <span class="step-num-badge">4</span>
-                    <div class="step-box-title">Тур по кабінету</div>
-                    <div class="step-box-desc">Користувач відразу потрапляє в кабінет із повними правами бізнес-клієнта та проходить тур з підсвічуванням фічей.</div>
-                    <div class="step-box-footer">
-                        <span>Тарифи: <strong>B2B Знижки активовано</strong></span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Mermaid Diagram v0.75 -->
-            <div class="diagram-container">
-                <div class="diagram-header">
-                    <div class="diagram-title">
-                        <svg width="18" height="18" fill="#3B82F6" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-                        Архітектурна блок-схема процесу: Версія 0.75 (Повна CRM-автоматизація)
-                    </div>
-                    <span class="meta-pill pill-tech">v0.75 Architecture</span>
-                </div>
-
-                <div class="mermaid">
-flowchart TD
-    A([Користувач]) --> B[Введення Email / Телефону + OTP]
-    B --> C{Клік 'Підписати договір' чи 'Пропустити'?}
-    
-    C -- Підписати договір --> D[Нативна форма в інтерфейсі Кабінету]
-    C -- Пропустити --> E[Вхід в кабінет як Фізособа]
-    
-    D --> F[Автопошук по IČO/VAT ID в Держреєстрах ARES/ЄДРПОУ]
-    F --> G[Перевірка даних та 1-Click Digital Sign]
-    G --> H[Event Bus: Відправка JSON payload в CRM Integration API]
-    H --> I[Автоматичне миттєве створення Бізнес-Клієнта в CRM]
-    I --> J[Автоматична відправка Welcome Email з копією договору]
-    
-    E --> K[Запуск Туру по кабінету з підсвічуванням блоків]
-    J --> K
-    
-    E -.-> L[Кнопка в Хедері: 'Підписати договір']
-    L -.-> D
-
-    classDef blue fill:#1D4ED8,stroke:#3B82F6,stroke-width:2px,color:#fff;
-    classDef green fill:#047857,stroke:#10B981,stroke-width:2px,color:#fff;
-    classDef dark fill:#1E2024,stroke:#64748B,stroke-width:1px,color:#fff;
-    class D,F,G blue;
-    class H,I,J green;
-    class A,B,C,E,K,L dark;
-                </div>
-            </div>
-
-            <!-- Deep Dive Breakdown -->
-            <div class="v-details-grid">
-                <div class="details-subcard">
-                    <div class="subcard-header">
-                        <svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg>
-                        <span>CPO-Метрики трансформації v0.5 → v0.75</span>
-                    </div>
-                    <ul class="details-list">
-                        <li>
-                            <span class="bullet-icon">🚀</span>
-                            <span><strong>Зниження TTV на 99%:</strong> Від 2 годин очікування менеджера до 2 секунд автоматичного бекенд-відгуку.</span>
-                        </li>
-                        <li>
-                            <span class="bullet-icon">📉</span>
-                            <span><strong>0 навантаження на сейлзів:</strong> Сейлз-команда фокусується на великих B2B-клієнтах замість рутинного ручного вводу.</span>
-                        </li>
-                        <li>
-                            <span class="bullet-icon">🔒</span>
-                            <span><strong>Мінімізація помилок:</strong> Автозаповнення за IČO виключає людський фактор у податкових номерах та назвах.</span>
-                        </li>
-                    </ul>
-                </div>
-
-                <div class="details-subcard">
-                    <div class="subcard-header">
-                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.8 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
-                        <span>Хедер-відновлення в v0.75</span>
-                    </div>
-                    <ul class="details-list">
-                        <li>
-                            <span class="bullet-icon">📌</span>
-                            <span>Кнопка в хедері відкриває саме нативну форму кабінету (не зовнішній сайт DocuSign).</span>
-                        </li>
-                        <li>
-                            <span class="bullet-icon">⚡</span>
-                            <span>Дані автоматично синхронізуються за 1 клік без перезавантаження сторінки.</span>
-                        </li>
-                        <li>
-                            <span class="bullet-icon">🎉</span>
-                            <span>Миттєве перемикання інтерфейсу на B2B-режим із показом знижок та розширеного функціоналу.</span>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-
-        <!-- =========================================================================
-             VERSION 1.0
-             ========================================================================= -->
-        <section class="version-card-main" id="v10">
-            <div class="v-card-top">
-                <div class="v-card-title-group">
-                    <div class="v-badge-number v-badge-10">
-                        <span class="v-num">1.0</span>
-                        <span class="v-sub">Media</span>
-                    </div>
-                    <div class="v-title-text">
-                        <h3>Версія 1.0 — Нативна форма + Інтерактивний Тур із вбудованим Відео-плеєром</h3>
-                        <p>Мультимедійний онбординг: у кожному кроці підсвічування функціоналу користувач може запустити 15-30 секундну відео-інструкцію у вбудованому плеєрі прямо в кабінеті.</p>
-                    </div>
-                </div>
-                <div class="v-meta-pills">
-                    <span class="meta-pill pill-tech">🎬 Embedded Video Player in Modal</span>
-                    <span class="meta-pill pill-status">⚡ Instant CRM Engine</span>
-                    <span class="meta-pill pill-sla">Playback Speed & Subtitles</span>
-                </div>
-            </div>
-
-            <!-- Step Pipeline -->
-            <div class="journey-pipeline">
-                <div class="pipeline-step-box">
-                    <span class="step-num-badge">1</span>
-                    <div class="step-box-title">Реєстрація & Авто-CRM</div>
-                    <div class="step-box-desc">Швидка реєстрація по OTP, нативна бізнес-форма з автопідтягуванням даних, миттєве створення клієнта в CRM та welcome email.</div>
-                    <div class="step-box-footer">
-                        <span>Швидкість: <strong>&lt; 2 хв</strong></span>
-                    </div>
-                </div>
-
-                <div class="pipeline-step-box highlight-step">
-                    <span class="step-num-badge">2</span>
-                    <div class="step-box-title">Тур з інтегрованими Відео</div>
-                    <div class="step-box-desc">При першому вході запускається інтерактивний тур. У кожному тултіпі є кнопка перегляду нативної відео-інструкції (15-30 сек).</div>
-                    <div class="step-box-footer">
-                        <span>Формат: <strong>Micro-Video Clips</strong></span>
-                    </div>
-                </div>
-
-                <div class="pipeline-step-box highlight-step">
-                    <span class="step-num-badge">3</span>
-                    <div class="step-box-title">Вбудований відеоплеєр</div>
-                    <div class="step-box-desc">Плеєр працює безпосередньо всередині кабінету: регулювання швидкості (1x/1.25x/1.5x), таймлайн, кнопка «Спробувати дію».</div>
-                    <div class="step-box-footer">
-                        <span>UI: <strong>Picture-in-Modal</strong></span>
-                    </div>
-                </div>
-
-                <div class="pipeline-step-box">
-                    <span class="step-num-badge">4</span>
-                    <div class="step-box-title">Хедер-відновлення</div>
-                    <div class="step-box-desc">Якщо підпис пропущено — кнопка в хедері відкриває нативну форму та повторно пропонує переглянути відео про переваги бізнесу.</div>
-                    <div class="step-box-footer">
-                        <span>Конверсія: <strong>+18% завдяки відео</strong></span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Mermaid Diagram v1.0 -->
-            <div class="diagram-container">
-                <div class="diagram-header">
-                    <div class="diagram-title">
-                        <svg width="18" height="18" fill="#8B5CF6" viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/></svg>
-                        Архітектурна блок-схема процесу: Версія 1.0 (Відео-онбординг)
-                    </div>
-                    <span class="meta-pill pill-tech">v1.0 Multimedia Tour Flow</span>
-                </div>
-
-                <div class="mermaid">
-flowchart TD
-    A([Користувач заходить у кабінет]) --> B[Запуск Spotlight Product Tour]
-    B --> C[Крок 1: Огляд головної панелі та статистики]
-    
-    C --> D{Бажає подивитися відео?}
-    D -- Так --> E[Запуск Video Player прямо в модалці кроку]
-    E --> F[Відео: 20 сек огляд кабінету з таймкодами]
-    F --> G[Кнопка: 'Спробувати зараз' або 'Наступний крок']
-    D -- Пропустити --> G
-    
-    G --> H[Крок 2: Оформлення першої посилки]
-    H --> I{Дивитися відео оформлення?}
-    I -- Так --> J[Відео: 30 сек створення накладної та вибору відділення]
-    J --> K[Перехід до Кроку 3]
-    I -- Пропустити --> K
-    
-    K --> L[Крок 3: Трекінг, фінанси та налаштування]
-    L --> M[Завершення інтерактивного туру]
-
-    classDef purple fill:#6D28D9,stroke:#8B5CF6,stroke-width:2px,color:#fff;
-    classDef dark fill:#1E2024,stroke:#64748B,stroke-width:1px,color:#fff;
-    class E,F,J purple;
-    class A,B,C,D,G,H,I,K,L,M dark;
-                </div>
-            </div>
-
-            <!-- Deep Dive Breakdown -->
-            <div class="v-details-grid">
-                <div class="details-subcard">
-                    <div class="subcard-header">
-                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.8 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
-                        <span>Чому In-Cabinet Video підвищує активацію</span>
-                    </div>
-                    <ul class="details-list">
-                        <li>
-                            <span class="bullet-icon">👁️</span>
-                            <span><strong>Візуальне сприйняття:</strong> 68% B2B користувачів краще сприймають коротке 20-секундне відео, ніж читання текстових інструкцій.</span>
-                        </li>
-                        <li>
-                            <span class="bullet-icon">⏱️</span>
-                            <span><strong>Zero Context Switching:</strong> Відео програється всередині модального вікна кабінету без переходу на зовнішні відеохостинги.</span>
-                        </li>
-                        <li>
-                            <span class="bullet-icon">⚡</span>
-                            <span><strong>Прискорення створення накладної:</strong> Користувачі, які переглянули відео, створюють першу посилку на 40% швидше.</span>
-                        </li>
-                    </ul>
-                </div>
-
-                <div class="details-subcard">
-                    <div class="subcard-header">
-                        <svg viewBox="0 0 24 24"><path d="M12 4v16m8-8H4"/></svg>
-                        <span>Технічна реалізація відеоплеєра</span>
-                    </div>
-                    <ul class="details-list">
-                        <li>
-                            <span class="bullet-icon">📦</span>
-                            <span><strong>Легковаговий Web-компонент:</strong> Відео оптимізовано у форматі WebM / MP4 H.265 з CDN-кешуванням (&lt; 2 МБ на ролик).</span>
-                        </li>
-                        <li>
-                            <span class="bullet-icon">📊</span>
-                            <span><strong>Event Telemetry:</strong> Трекінг подій `video_started`, `video_completed`, `video_speed_changed` в Amplitude / Segment.</span>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-
-        <!-- =========================================================================
-             VERSION 1.1 (LIFECYCLE PROGRESSIVE ONBOARDING)
-             ========================================================================= -->
-        <section class="version-card-main v-active" id="v11">
-            <div class="v-card-top">
-                <div class="v-card-title-group">
-                    <div class="v-badge-number v-badge-11">
-                        <span class="v-num">1.1</span>
-                        <span class="v-sub">Smart</span>
-                    </div>
-                    <div class="v-title-text">
-                        <h3>Версія 1.1 — Сесійний розподілений онбординг (1-ша, 3-тя та 5-та сесії)</h3>
-                        <p>Інноваційна Just-In-Time стратегія CPO: ліквідація когнітивного перевантаження через порційне навчання користувача за графіком його життєвого циклу.</p>
-                    </div>
-                </div>
-                <div class="v-meta-pills">
-                    <span class="meta-pill pill-status">🎯 JIT Progressive Lifecycle</span>
-                    <span class="meta-pill pill-tech">Session State Machine</span>
-                    <span class="meta-pill pill-sla">Максимальна конверсія в активність</span>
-                </div>
-            </div>
-
-            <!-- Lifecycle Sessions Blueprint -->
-            <div class="lifecycle-sessions-grid" id="lifecycle">
-                <!-- Session 1 -->
-                <div class="session-column-card card-sess-1">
-                    <div class="session-badge-top">
-                        <span class="sess-tag sess-tag-1">1-ша Сесія (Day 0)</span>
-                        <span class="sess-timing">Перший вхід</span>
-                    </div>
-                    <div class="session-title">📦 Створення першої посилки</div>
-                    <div class="session-goal">
-                        Головна мета: Довести користувача до першої успішної транзакції (First Value Moment) без зайвої теорії.
-                    </div>
-
-                    <div class="session-feature-box">
-                        <div class="feature-box-title">🚀 Запуск після загального туру:</div>
-                        <div class="feature-box-desc">
-                            Після первинного ознайомлення відкривається покроковий візард: вибір відправника, введення даних отримувача, вибір поштомату/відділення та розрахунок вартості.
-                        </div>
-                    </div>
-
-                    <div class="session-feature-box">
-                        <div class="feature-box-title">🎬 Відео-супровід:</div>
-                        <div class="feature-box-desc">
-                            Коротке 15-сек відео про автопідказки адрес та миттєвий друк термонаклейки (PDF/ZPL).
-                        </div>
-                    </div>
-
-                    <div class="session-kpi-bar">
-                        <span>Цільова метрика (KPI):</span>
-                        <span class="kpi-target">Time-to-First-Parcel &lt; 24 год</span>
-                    </div>
-                </div>
-
-                <!-- Session 3 -->
-                <div class="session-column-card card-sess-3">
-                    <div class="session-badge-top">
-                        <span class="sess-tag sess-tag-3">3-тя Сесія (Day 3-7)</span>
-                        <span class="sess-timing">Регулярне користування</span>
-                    </div>
-                    <div class="session-title">🚚 Виклик першого кур'єра</div>
-                    <div class="session-goal">
-                        Головна мета: Перевести відправника на зручний регулярний забір посилок з офісу чи складу.
-                    </div>
-
-                    <div class="session-feature-box">
-                        <div class="feature-box-title">💡 Контекстний натив-підказчик:</div>
-                        <div class="feature-box-desc">
-                            При вході в 3-й сесії з'являється ненав'язливий банер: «Відправляєте більше 2 посилок? Викличте кур'єра до дверей в 1 клік».
-                        </div>
-                    </div>
-
-                    <div class="session-feature-box">
-                        <div class="feature-box-title">⏱️ Інтерактивне навчання:</div>
-                        <div class="feature-box-desc">
-                            Вибір адреси забору, визначення тайм-слоту приїзду кур'єра, інструкція передачі реєстру за штрихкодом.
-                        </div>
-                    </div>
-
-                    <div class="session-kpi-bar">
-                        <span>Цільова метрика (KPI):</span>
-                        <span class="kpi-target">+35% Courier Pickup Adoption</span>
-                    </div>
-                </div>
-
-                <!-- Session 5 -->
-                <div class="session-column-card card-sess-5">
-                    <div class="session-badge-top">
-                        <span class="sess-tag sess-tag-5">5-та Сесія (Day 10+)</span>
-                        <span class="sess-timing">Power User Mastery</span>
-                    </div>
-                    <div class="session-title">⚡ Розумні доповнення (Superchargers)</div>
-                    <div class="session-goal">
-                        Головна мета: Максимізувати швидкість масових відправлень за допомогою інструментів автоматизації.
-                    </div>
-
-                    <div class="session-feature-box">
-                        <div class="feature-box-title">📇 1. Книга контактів:</div>
-                        <div class="feature-box-desc">
-                            Імпорт клієнтів з CSV/Excel, збереження частих отримувачів, автозаповнення в 1 клік.
-                        </div>
-                    </div>
-
-                    <div class="session-feature-box">
-                        <div class="feature-box-title">📋 2. Шаблони посилок:</div>
-                        <div class="feature-box-desc">
-                            Збереження типових описів, ваги та категорій (наприклад, «Одяг XS», «Електроніка»).
-                        </div>
-                    </div>
-
-                    <div class="session-feature-box">
-                        <div class="feature-box-title">📦 3. Шаблони пакувань:</div>
-                        <div class="feature-box-desc">
-                            Швидкий вибір стандартних фірмових коробок Nova Post, автоматичний розрахунок об'ємної ваги.
-                        </div>
-                    </div>
-
-                    <div class="session-kpi-bar">
-                        <span>Цільова метрика (KPI):</span>
-                        <span class="kpi-target">Швидкість створення: 15 сек/посилка</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Mermaid Diagram v1.1 -->
-            <div class="diagram-container" style="margin-top: 36px;">
-                <div class="diagram-header">
-                    <div class="diagram-title">
-                        <svg width="18" height="18" fill="#EE1D23" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-                        LifeCycle State Machine: Розподілена модель навчання v1.1
-                    </div>
-                    <span class="meta-pill pill-sla">State Machine Flow</span>
-                </div>
-
-                <div class="mermaid">
-stateDiagram-v2
-    [*] --> Реєстрація_та_Авторизація
-    Реєстрація_та_Авторизація --> Підписання_Договору : Нативна форма
-    Підписання_Договору --> Instant_CRM_Sync : API &lt; 2s
-    Instant_CRM_Sync --> Session_1_Entry
-
-    state Session_1_Entry {
-        [*] --> Загальний_Тур_з_Відео
-        Загальний_Тур_з_Відео --> Навчання_Перша_Посилка : Автозапуск
-        Навчання_Перша_Посилка --> Створення_Першої_ТТН
-        Створення_Першої_ТТН --> [*]
-    }
-
-    Session_1_Entry --> Session_3_Trigger : 3-й логін користувача
-
-    state Session_3_Trigger {
-        [*] --> Nudge_Виклик_Курєра
-        Nudge_Виклик_Курєра --> Інтерактивний_Гайд_Курєр : Клік 'Спробувати'
-        Інтерактивний_Гайд_Курєр --> Замовлення_Курєра_на_Склад
-        Замовлення_Курєра_на_Склад --> [*]
-    }
-
-    Session_3_Trigger --> Session_5_Trigger : 5-й логін користувача
-
-    state Session_5_Trigger {
-        [*] --> Nudge_Power_Tools
-        Nudge_Power_Tools --> Гайд_Книга_Контактів
-        Nudge_Power_Tools --> Гайд_Шаблони_Посилок
-        Nudge_Power_Tools --> Гайд_Шаблони_Пакувань
-        Гайд_Книга_Контактів --> Збереження_Шаблонів
-        Гайд_Шаблони_Посилок --> Збереження_Шаблонів
-        Гайд_Шаблони_Пакувань --> Збереження_Шаблонів
-        Збереження_Шаблонів --> Power_User_Ready
-    }
-                </div>
-            </div>
-
-            <!-- Skip Recovery Banner -->
-            <div class="recovery-banner">
-                <div class="recovery-text">
-                    <h4>
-                        <span>⚡</span>
-                        Єдине правило відновлення (Skip Recovery) для всіх версій:
-                    </h4>
-                    <p>
-                        Якщо користувач пропустив крок підписання договору під час реєстрації — у хедері кабінету постійно активна кнопка «Підписати договір». При кліку запускається актуальний флоу поточної версії (v0.5: DocuSign; v0.75+: нативна форма + моментальна CRM).
-                    </p>
-                </div>
-                <button class="recovery-btn" onclick="document.getElementById('simulator').scrollIntoView({behavior:'smooth'})">
-                    Перевірити в Симуляторі →
-                </button>
-            </div>
-        </section>
-
-
-        <!-- =========================================================================
-             COMPARATIVE MATRIX
-             ========================================================================= -->
-        <section class="content-section" id="matrix">
-            <div class="section-header">
-                <span class="section-badge">Executive Comparison</span>
-                <h2 class="section-title">Порівняльна матриця еволюції онбордингу</h2>
-                <p class="section-desc">
-                    Детальний аналіз відмінностей, технічного стеку, операційних витрат та очікуваного бізнес-ефекту для всіх 4 версій продукту.
-                </p>
-            </div>
-
-            <div class="matrix-table-container">
-                <table class="matrix-table">
-                    <thead>
-                        <tr>
-                            <th>Критерій порівняння</th>
-                            <th>v0.5 (MVP)</th>
-                            <th>v0.75 (Auto CRM)</th>
-                            <th>v1.0 (Media Tour)</th>
-                            <th>v1.1 (Lifecycle JIT)</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>
-                                <span class="matrix-dim-title">Форма внесення даних</span>
-                                <span class="matrix-dim-sub">Де клієнт вводить реквізити</span>
-                            </td>
-                            <td><span class="matrix-badge mb-amber">Зовнішня DocuSign PowerForm</span></td>
-                            <td><span class="matrix-badge mb-green">Нативна форма в Кабінеті</span></td>
-                            <td><span class="matrix-badge mb-green">Нативна форма в Кабінеті</span></td>
-                            <td><span class="matrix-badge mb-green">Нативна форма з AI/Auto-fill</span></td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <span class="matrix-dim-title">Швидкість створення в CRM</span>
-                                <span class="matrix-dim-sub">Time to Business Status</span>
-                            </td>
-                            <td><span class="matrix-badge mb-red">до 2 робочих годин (Ручне)</span></td>
-                            <td><span class="matrix-badge mb-green">Моментально (&lt; 2 сек)</span></td>
-                            <td><span class="matrix-badge mb-green">Моментально (&lt; 2 сек)</span></td>
-                            <td><span class="matrix-badge mb-green">Моментально (&lt; 2 сек)</span></td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <span class="matrix-dim-title">Участь сейлз-менеджера</span>
-                                <span class="matrix-dim-sub">Операційне навантаження</span>
-                            </td>
-                            <td>Ручний розбір листів та перенесення даних в CRM</td>
-                            <td>Повністю усунуто (0 хв)</td>
-                            <td>Повністю усунуто (0 хв)</td>
-                            <td>Повністю усунуто (0 хв)</td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <span class="matrix-dim-title">Тур по кабінету</span>
-                                <span class="matrix-dim-sub">Перший вхід користувача</span>
-                            </td>
-                            <td>Базовий spotlight-тур з текстом</td>
-                            <td>Базовий spotlight-тур з текстом</td>
-                            <td><span class="matrix-badge mb-blue">Тур + Відеоплеєр у кожному кроці</span></td>
-                            <td><span class="matrix-badge mb-blue">Тур + Відеоплеєр у кожному кроці</span></td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <span class="matrix-dim-title">Сесійне мікро-навчання</span>
-                                <span class="matrix-dim-sub">Навчання по життєвому циклу</span>
-                            </td>
-                            <td>Відсутнє</td>
-                            <td>Відсутнє</td>
-                            <td>Відсутнє (все в 1-й сесії)</td>
-                            <td><span class="matrix-badge mb-green">Розподілено: Сесія 1, 3, 5</span></td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <span class="matrix-dim-title">Навчання 1-ї посилки</span>
-                                <span class="matrix-dim-sub">First Parcel Wizard</span>
-                            </td>
-                            <td>Статичний інтерфейс</td>
-                            <td>Статичний інтерфейс</td>
-                            <td>Відео в турі</td>
-                            <td><span class="matrix-badge mb-green">1-ша сесія: Інтерактивний покроковий майстер</span></td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <span class="matrix-dim-title">Навчання виклику кур'єра</span>
-                                <span class="matrix-dim-sub">Courier Pickup Activation</span>
-                            </td>
-                            <td>Самостійний пошук у меню</td>
-                            <td>Самостійний пошук у меню</td>
-                            <td>Загальна згадка в турі</td>
-                            <td><span class="matrix-badge mb-green">3-тя сесія: Контекстний Nudge & Гайд</span></td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <span class="matrix-dim-title">Розумні доповнення</span>
-                                <span class="matrix-dim-sub">Контакти, Шаблони посилок & пакувань</span>
-                            </td>
-                            <td>Не підсвічуються</td>
-                            <td>Не підсвічуються</td>
-                            <td>Не підсвічуються</td>
-                            <td><span class="matrix-badge mb-green">5-та сесія: Опанування інструментів пришвидшення</span></td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <span class="matrix-dim-title">Хедер-відновлення (Skip)</span>
-                                <span class="matrix-dim-sub">Якщо пропустив при реєстрації</span>
-                            </td>
-                            <td>Кнопка в хедері → Відкриває DocuSign</td>
-                            <td>Кнопка в хедері → Нативна форма + CRM</td>
-                            <td>Кнопка в хедері → Нативна форма + Відео</td>
-                            <td>Кнопка в хедері → Нативна форма + Smart JIT</td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <span class="matrix-dim-title">Очікувана конверсія в договір</span>
-                                <span class="matrix-dim-sub">Conversion Rate (Reg → Sign)</span>
-                            </td>
-                            <td>~42.0%</td>
-                            <td>~64.5% (+22.5%)</td>
-                            <td>~71.0% (+6.5%)</td>
-                            <td><strong>~78.4% (+7.4%)</strong></td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </section>
-
-
-        <!-- =========================================================================
-             METRICS & TELEMETRY
-             ========================================================================= -->
-        <section class="content-section" id="metrics">
-            <div class="section-header">
-                <span class="section-badge">Data & Analytics Framework</span>
-                <h2 class="section-title">Продуктові метрики та схема подій Telemetry</h2>
-                <p class="section-desc">
-                    Схема аналітики в Amplitude / Mixpanel для відстеження кожного кроку воронки та оптимізації конверсії.
-                </p>
-            </div>
-
-            <div class="metrics-grid">
-                <div class="metric-card">
-                    <div class="metric-header">
-                        <span class="metric-name">Time-to-Value (TTV)</span>
-                        <span class="metric-target-val">&lt; 2 хв</span>
-                    </div>
-                    <p style="font-size:0.85rem; color:var(--text-secondary);">Час від початку реєстрації до отримання активного B2B статусу та знижок.</p>
-                    <div class="metric-formula">TTV = timestamp(b2b_active) - timestamp(reg_start)</div>
-                </div>
-
-                <div class="metric-card">
-                    <div class="metric-header">
-                        <span class="metric-name">Time to First Parcel (TTFP)</span>
-                        <span class="metric-target-val">&lt; 24 год</span>
-                    </div>
-                    <p style="font-size:0.85rem; color:var(--text-secondary);">Час від активації акаунту до створення першої експрес-накладної.</p>
-                    <div class="metric-formula">TTFP = timestamp(first_parcel_created) - timestamp(reg_complete)</div>
-                </div>
-
-                <div class="metric-card">
-                    <div class="metric-header">
-                        <span class="metric-name">Tour Video Play Rate</span>
-                        <span class="metric-target-val">&gt; 55%</span>
-                    </div>
-                    <p style="font-size:0.85rem; color:var(--text-secondary);">Відсоток користувачів, які запустили відео-інструкцію під час туру.</p>
-                    <div class="metric-formula">Video_Rate = count(video_started) / count(tour_started)</div>
-                </div>
-
-                <div class="metric-card">
-                    <div class="metric-header">
-                        <span class="metric-name">Courier Pickup Adoption</span>
-                        <span class="metric-target-val">42% (D30)</span>
-                    </div>
-                    <p style="font-size:0.85rem; color:var(--text-secondary);">Частка клієнтів, які замовили забір кур'єром після 3-ї сесії.</p>
-                    <div class="metric-formula">Pickup_Adoption = count(courier_requested_d30) / total_b2b_users</div>
-                </div>
-            </div>
-        </section>
-
-
-        <!-- =========================================================================
-             LIVE INTERACTIVE SIMULATOR
-             ========================================================================= -->
-        <section class="simulator-section" id="simulator">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-badge">Live Interactive Sandbox</span>
-                    <h2 class="section-title">Інтерактивний симулятор онбордингу кабінету</h2>
-                    <p class="section-desc">
-                        Протестуйте реальний користувацький досвід для кожної з 4 версій онбордингу: реєстрація, підпис договору, автоматичний/ручний CRM, відеоплеєр та сесійне навчання.
-                    </p>
-                </div>
-
-                <div class="sim-container-card">
-                    <!-- Simulator Control Toolbar -->
-                    <div class="sim-top-toolbar">
-                        <div class="sim-version-selector">
-                            <span style="font-size:0.8rem; font-weight:700; color:var(--text-secondary); margin-right:6px;">Версія флоу:</span>
-                            <button class="sim-ver-btn active" data-sim-ver="v05">v0.5 (DocuSign)</button>
-                            <button class="sim-ver-btn" data-sim-ver="v075">v0.75 (Auto CRM)</button>
-                            <button class="sim-ver-btn" data-sim-ver="v10">v1.0 (Відео Тур)</button>
-                            <button class="sim-ver-btn" data-sim-ver="v11">v1.1 (Сесійний JIT)</button>
-                        </div>
-
-                        <div class="sim-step-indicator">
-                            <span id="simStateBadge" style="background:var(--np-red-subtle); color:var(--np-red-light); padding:4px 10px; border-radius:6px; border:1px solid rgba(238,29,35,0.3);">
-                                Етап 1: Реєстрація та OTP
-                            </span>
-                        </div>
-
-                        <button id="simResetBtn" class="sim-reset-btn">
-                            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-                            Скинути симулятор
-                        </button>
-                    </div>
-
-                    <!-- Simulator Viewport -->
-                    <div class="sim-viewport">
-                        <!-- Sidebar State & Telemetry Log -->
-                        <div class="sim-control-sidebar">
-                            <div class="sim-sidebar-title">
-                                <span>📊</span> Live Telemetry Stream
-                            </div>
-                            <div style="font-size:0.75rem; color:var(--text-secondary);">
-                                Події надсилаються в режимі реального часу при взаємодії з симулятором:
-                            </div>
-                            <div class="sim-state-log" id="simStateLog">
-                                <!-- Log entries generated by script.js -->
-                            </div>
-
-                            <div style="margin-top:auto; background:var(--bg-dark-elevated); border:1px solid var(--bg-dark-border); padding:14px; border-radius:8px; font-size:0.78rem; color:var(--text-secondary);">
-                                <strong>💡 Підказка CPO:</strong> Спробуйте як прямий шлях «Підписати договір», так і шлях «Пропустити крок», щоб перевірити відновлення флоу з Хедера кабінету!
-                            </div>
-                        </div>
-
-                        <!-- App Display Canvas -->
-                        <div class="sim-app-display" id="simAppDisplay">
-                            <!-- Rendered by script.js -->
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- FOOTER -->
-    <footer class="cpo-footer">
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-brand">
-                    <h3>Nova Post — B2B Digital Cabinet Onboarding</h3>
-                    <p>Комплексна стратегія цифрового онбордингу бізнес-клієнтів на ринках Європейського Союзу та України. Розроблено під керівництвом CPO.</p>
-                </div>
-                <div class="footer-col">
-                    <h4>Версії Продукту</h4>
-                    <ul class="footer-links">
-                        <li><a href="#v05">v0.5 MVP (DocuSign + 2h SLA)</a></li>
-                        <li><a href="#v075">v0.75 Нативна форма + Instant CRM</a></li>
-                        <li><a href="#v10">v1.0 Мультимедійний відео-тур</a></li>
-                        <li><a href="#v11">v1.1 Сесійний JIT онбординг (1, 3, 5)</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h4>Ресурси & Git</h4>
-                    <ul class="footer-links">
-                        <li><a href="https://github.com/Alex2909q/b2b-cabinet-onboarding" target="_blank">GitHub Репозиторій</a></li>
-                        <li><a href="#matrix">Порівняльна матриця</a></li>
-                        <li><a href="#metrics">Аналітична схема</a></li>
-                        <li><a href="#simulator">Live Інтерактивний Симулятор</a></li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="footer-bottom">
-                <div>© 2026 Nova Post Digital Product Team. Всі права захищено.</div>
-                <div>CPO Architecture & Specification Suite v1.1.0-prod</div>
+    <!-- =================== VERSION 0.75 =================== -->
+    <div class="version-block">
+        <div class="v-header">
+            <div class="v-num bg-blue">v0.75</div>
+            <div class="v-header-text">
+                <h2>Версія 0.75 — Нативна форма в кабінеті + Моментальне створення в CRM</h2>
+                <p>Повна автоматизація: дані вносяться у форму кабінету, моментально передаються в CRM, сейлз не бере участі</p>
             </div>
         </div>
-    </footer>
 
-    <!-- Scripts -->
-    <script src="script.js"></script>
+        <div class="v-body">
+            <div class="steps">
+
+                <div class="step-row">
+                    <div class="step-circle">1</div>
+                    <div class="step-content">
+                        <h4>Реєстрація: Email або номер телефону + OTP</h4>
+                        <p>Аналогічний процес реєстрації: введення контакту, верифікація OTP, опціональне створення пароля.</p>
+                    </div>
+                </div>
+
+                <div class="step-row">
+                    <div class="step-circle">2</div>
+                    <div class="step-content">
+                        <h4>Кнопка «Підписати договір» (або пропустити)</h4>
+                        <p>На фінальному екрані реєстрації клієнт має можливість перейти до підписання або пропустити крок.</p>
+                    </div>
+                </div>
+
+                <div class="step-row">
+                    <div class="step-circle blue">3</div>
+                    <div class="step-content">
+                        <h4>Нативна форма в кабінеті — внесення даних компанії</h4>
+                        <p>Клієнт вносить інформацію <strong>не в DocuSign, а безпосередньо у форму кабінету</strong>: назва юрособи, реєстраційний номер (IČO / ЄДРПОУ / VAT ID), адреса, дані директора. Можливе автозаповнення за кодом компанії з державних реєстрів.</p>
+                        <span class="sub-tag tag-blue">Нативна форма кабінету</span>
+                    </div>
+                </div>
+
+                <div class="step-row">
+                    <div class="step-circle blue">4</div>
+                    <div class="step-content">
+                        <h4>Підпис договору онлайн</h4>
+                        <p>Після внесення даних клієнт підписує договір цифровим підписом безпосередньо в кабінеті.</p>
+                    </div>
+                </div>
+
+                <div class="step-row">
+                    <div class="step-circle green">5</div>
+                    <div class="step-content">
+                        <h4>Автоматична передача даних в CRM + моментальне створення клієнта</h4>
+                        <p>Інформація автоматично передається в CRM через API. Бізнес-клієнт створюється миттєво — участь сейлза не потрібна.</p>
+                        <span class="sub-tag tag-green">Моментально — &lt; 2 секунди</span>
+                    </div>
+                </div>
+
+                <div class="step-row">
+                    <div class="step-circle green">6</div>
+                    <div class="step-content">
+                        <h4>Welcome Email клієнту про успішне створення</h4>
+                        <p>Клієнт автоматично отримує лист із підтвердженням статусу бізнес-клієнта та доступу до B2B-тарифів і переваг.</p>
+                    </div>
+                </div>
+
+                <div class="step-row">
+                    <div class="step-circle green">7</div>
+                    <div class="step-content">
+                        <h4>Тур по кабінету при першому вході</h4>
+                        <p>Запускається тур із підсвічуванням основних розділів та функціоналу кабінету.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="skip-note">
+                <strong>Якщо пропустив підписання під час реєстрації:</strong> у хедері кабінету є кнопка «Підписати договір». При кліку відкривається нативна форма кабінету. Після внесення даних та підпису — інформація автоматично передається в CRM, моментально створюється бізнес-клієнт, клієнт отримує Welcome Email.
+            </div>
+        </div>
+    </div>
+
+
+    <!-- =================== VERSION 1.0 =================== -->
+    <div class="version-block">
+        <div class="v-header">
+            <div class="v-num bg-purple">v1.0</div>
+            <div class="v-header-text">
+                <h2>Версія 1.0 — Нативна форма + Відео-інструкції в турі по кабінету</h2>
+                <p>Усе як у v0.75, але тур доповнено вбудованими відео-інструкціями в кожному кроці</p>
+            </div>
+        </div>
+
+        <div class="v-body">
+            <div class="steps">
+
+                <div class="step-row">
+                    <div class="step-circle">1</div>
+                    <div class="step-content">
+                        <h4>Реєстрація + нативна форма + миттєвий CRM</h4>
+                        <p>Аналогічний процес реєстрації та підписання договору як у v0.75: OTP → нативна форма → автоматична передача в CRM → Welcome Email.</p>
+                    </div>
+                </div>
+
+                <div class="step-row">
+                    <div class="step-circle purple">2</div>
+                    <div class="step-content">
+                        <h4>Тур по кабінету з відео-інструкціями</h4>
+                        <p>При першому вході запускається інтерактивний тур із підсвічуванням основного функціоналу. <strong>У кожному кроці підсвічування є можливість запустити відео-інструкцію</strong> (15–30 секунд) у вбудованому плеєрі прямо в кабінеті — без переходу на зовнішні сервіси.</p>
+                        <span class="sub-tag tag-purple">Відео-плеєр вбудований в інтерфейс кабінету</span>
+                    </div>
+                </div>
+
+                <div class="step-row">
+                    <div class="step-circle purple">3</div>
+                    <div class="step-content">
+                        <h4>Відео по кожному розділу туру</h4>
+                        <p>Наприклад: відео про створення накладної, відео про трекінг, відео про налаштування профілю. Клієнт обирає сам — переглянути відео чи перейти до наступного кроку.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="skip-note">
+                <strong>Якщо пропустив підписання під час реєстрації:</strong> кнопка в хедері кабінету запускає нативну форму з автоматичною синхронізацією CRM. Логіка відновлення така сама як у v0.75.
+            </div>
+        </div>
+    </div>
+
+
+    <!-- =================== VERSION 1.1 =================== -->
+    <div class="version-block">
+        <div class="v-header">
+            <div class="v-num bg-red">v1.1</div>
+            <div class="v-header-text">
+                <h2>Версія 1.1 — Нативна форма + Відео-тур + Розподілене навчання по сесіях</h2>
+                <p>Онбординг розбитий на 3 сесії: перша посилка, виклик кур'єра, інструменти пришвидшення</p>
+            </div>
+        </div>
+
+        <div class="v-body">
+            <div class="steps">
+
+                <div class="step-row">
+                    <div class="step-circle">1</div>
+                    <div class="step-content">
+                        <h4>Реєстрація + нативна форма + миттєвий CRM</h4>
+                        <p>Аналогічний процес реєстрації та підписання як у v0.75/v1.0: OTP → нативна форма → автоматична CRM → Welcome Email.</p>
+                    </div>
+                </div>
+
+                <div class="step-row">
+                    <div class="step-circle">2</div>
+                    <div class="step-content">
+                        <h4>Тур по кабінету з відео при першому вході</h4>
+                        <p>Загальне ознайомлення з кабінетом із підсвічуванням розділів та можливістю переглянути відео-інструкції (як у v1.0).</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Sessions -->
+            <div class="sessions-grid">
+                <div class="session-box sess-1">
+                    <h5>📦 1-ша сесія — День 0</h5>
+                    <ul>
+                        <li><span>→</span> Після загального туру автоматично запускається навчання «Як створити першу посилку»</li>
+                        <li><span>→</span> Покроковий майстер: дані відправника, отримувача, вибір відділення, розрахунок ціни, друк ТТН</li>
+                        <li><span>→</span> Відео-інструкція доступна в кожному кроці</li>
+                    </ul>
+                </div>
+
+                <div class="session-box sess-3">
+                    <h5>🚚 3-тя сесія — День 3–7</h5>
+                    <ul>
+                        <li><span>→</span> При 3-му вході автоматично запускається навчання «Як викликати першого кур'єра»</li>
+                        <li><span>→</span> Вибір адреси забору, тайм-слот, передача реєстру посилок</li>
+                        <li><span>→</span> Ненав'язливий контекстний банер із нагадуванням</li>
+                    </ul>
+                </div>
+
+                <div class="session-box sess-5">
+                    <h5>⚡ 5-та сесія — День 10+</h5>
+                    <ul>
+                        <li><span>→</span> Навчання роботі з інструментами пришвидшення відправлень:</li>
+                        <li><span>→</span> <strong>Книга контактів</strong> — збереження отримувачів, автозаповнення</li>
+                        <li><span>→</span> <strong>Шаблони посилок</strong> — типові відправлення в 1 клік</li>
+                        <li><span>→</span> <strong>Шаблони пакувань</strong> — стандартні коробки, об'ємна вага</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="skip-note" style="margin-top: 24px;">
+                <strong>Якщо пропустив підписання під час реєстрації:</strong> кнопка в хедері кабінету запускає нативну форму кабінету → автоматична синхронізація CRM → моментальне створення бізнес-клієнта → Welcome Email. Сесійне навчання запускається відповідно до сесії, в якій перебуває користувач.
+            </div>
+        </div>
+    </div>
+
 </body>
 </html>
